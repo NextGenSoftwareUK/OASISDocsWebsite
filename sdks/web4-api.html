@@ -147,6 +147,8 @@ oasis.setToken(jwtToken, { avatarId, username });</pre>
     <h2 id="subscription-settings">App owner subscription settings</h2>
     <p>Call <code>oasis.subscription.settings({ appId })</code> to read the app overrides and active node defaults. Updated nodes expose history availability and inherited retention in the <a href="/reference/subscription#app-owners">subscription response</a>.</p>
 
+    <p>For an unfinished checkout, call <code>oasis.subscription.getPendingCheckouts()</code> and reconcile the original operation. When Stripe is unconfigured, the SDK reports <code>statusCode: 503</code> and <code>raw.code: CHECKOUT_PROVIDER_UNAVAILABLE</code>. See <a href="/reference/subscription#plans">checkout recovery</a>.</p>
+
     <h2 id="hyperdrive-module">HyperDrive Module — <code>oasis.hyperdrive</code></h2>
     <ul class="method-list">
       <li><span class="method-name">hyperdrive.getProviderHealth()</span><span class="method-desc">Get health scores for all registered providers.</span></li>
