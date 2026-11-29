@@ -104,6 +104,8 @@ oasis.setToken(jwtToken, { avatarId, username });</pre>
       <li><span class="method-name">avatar.search(query)</span><span class="method-desc">Search avatars by username, email or title.</span></li>
     </ul>
 
+    <p>Read retention with <code>oasis.avatar.getVersionPurge()</code> and save it with <code>oasis.avatar.versionPurge({ enabled, days })</code>. Updated nodes return explicit <code>null</code> for inherited choices. See the <a href="/reference/data#purge-holon">retention API reference</a>.</p>
+
     <h2 id="karma-module">Karma Module — <code>oasis.karma</code></h2>
     <ul class="method-list">
       <li><span class="method-name">karma.addKarmaToAvatar(params)</span><span class="method-desc">Award karma. See <a href="/reference/karma">Karma API</a> for params.</span></li>

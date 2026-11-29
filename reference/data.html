@@ -151,6 +151,7 @@
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/data/holon-purge/status/{id}</span></div>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/avatar/version-purge</span></div>
     <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/avatar/version-purge</span></div>
+    <p>The avatar preference response includes <code>enabled</code> and <code>days</code>. An explicit <code>null</code> means the avatar inherits that setting.</p>
     <p>A delete keeps every earlier saved version. Purge permanently removes ALL of them, so a deleted record's history is really gone. Off by default (<code>OASIS.VersionPurge.Enabled</code>). Only the holon's creator, or an avatar with a Delete grant, may purge; the holon must already be deleted (unless <code>allowLive=true</code>); a legal hold blocks it. Deleted holons can also be purged automatically after <code>PurgeAfterDays</code> (default 30; 0 to 3650), set globally in the DNA and overridden per app and per avatar (most specific wins; the global switch can forbid it). The result lists every store that was purged and every one that could not be (replicas, database backups). Batch form: up to 100 ids. This cannot be undone.</p>
 
     <h2 id="save-holons">Save Multiple Holons</h2>
