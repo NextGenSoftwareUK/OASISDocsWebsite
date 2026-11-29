@@ -144,6 +144,9 @@ oasis.setToken(jwtToken, { avatarId, username });</pre>
     <p>OPORTAL reads the same visit ledger as Our World and other apps. GeoNFTs, WEB5 hotspots and quest/objective locations remain authoritative domain records layered on the map. A route import or source label does not prove walked distance or earn a place reward. MapLibre camera controls are separate from legacy server renderer operations requiring a compatible map runtime.</p>
     <p><a href="https://github.com/NextGenSoftwareUK/OASIS/blob/Development/Docs/Devs/API%20Documentation/WEB4%20OASIS%20API/Map-API.md">Full route, geometry, revision and place contracts</a> · <a href="https://github.com/NextGenSoftwareUK/OASIS-API-Javascipt-Package-WEB4/blob/work/gpt-oportal-map-integration/docs/place-visits.md">Source client examples and operation identity</a></p>
 
+    <h2 id="subscription-settings">App owner subscription settings</h2>
+    <p>Call <code>oasis.subscription.settings({ appId })</code> to read the app overrides and active node defaults. Updated nodes expose history availability and inherited retention in the <a href="/reference/subscription#app-owners">subscription response</a>.</p>
+
     <h2 id="hyperdrive-module">HyperDrive Module — <code>oasis.hyperdrive</code></h2>
     <ul class="method-list">
       <li><span class="method-name">hyperdrive.getProviderHealth()</span><span class="method-desc">Get health scores for all registered providers.</span></li>

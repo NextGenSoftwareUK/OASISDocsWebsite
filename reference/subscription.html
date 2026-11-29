@@ -95,6 +95,8 @@
     <p>WEB5 to WEB10 reserve, start and settle each metered call against the caller's subscription. Replaying the same operation returns the original decision, so retries never double-charge.</p>
 
     <h2 id="app-owners">App Owners and Admins</h2>
+    <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/subscription/app-owner/{appId}/settings</span></div>
+    <p>The app owner can read saved overrides and active <code>nodeDefaults</code>. Updated WEB4 nodes report <code>sealedHistoryAvailable</code>, <code>versionPurgeAvailable</code>, and <code>versionPurgeAfterDays</code>. An omitted app override inherits the node policy.</p>
     <p>App owners see usage for their own apps under <code>/api/subscription/app-owner/*</code>, including pay-as-you-go with a monthly cap. Administrators use <code>/api/subscription/admin/*</code>. The full list of routes is in the <a href="https://github.com/NextGenSoftwareUK/OASIS/tree/master/Docs/Devs/API%20Documentation/WEB4%20OASIS%20API" target="_blank">WEB4 Postman collections</a>.</p>
 
     <div class="doc-nav">
