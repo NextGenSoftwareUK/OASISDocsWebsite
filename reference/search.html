@@ -67,36 +67,43 @@
       <p class="page-desc">Full-text and field-filtered search across avatars, holons, NFTs, quests, and all OASIS platform data.</p>
     </div>
 
-    <h2 id="search-all">Search All</h2>
-    <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/search/{searchParams}</span></div>
-    <p>Global full-text search across all entity types. Returns grouped results by type.</p>
-    <h3>Response <code>result</code></h3>
-    <div class="api-table-wrap"><table>
-      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td><code>avatars</code></td><td>array</td><td>Matching avatar records</td></tr>
-        <tr><td><code>holons</code></td><td>array</td><td>Matching holon records</td></tr>
-        <tr><td><code>nfts</code></td><td>array</td><td>Matching NFTs</td></tr>
-        <tr><td><code>quests</code></td><td>array</td><td>Matching quests</td></tr>
-        <tr><td><code>missions</code></td><td>array</td><td>Matching missions</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2 id="search-avatars">Search Avatars</h2>
+    <h2 id="search-all">Record Search</h2>
+    <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/search</span></div>
+    <p>Send the actual SearchParams model for text groups and exact metadata filters. Use the authenticated session token. AvatarId identifies the caller, not another identity supplied by the request.</p>
+    <pre><code>{
+  "searchOnlyForCurrentAvatar": true,
+  "recursive": false,
+  "searchGroups": [
+    {
+      "kind": "text",
+      "searchQuery": "walk",
+      "holonType": "All",
+      "searchHolons": true,
+      "searchAvatars": false,
+      "holonSearchParams": {
+        "searchAllFields": false,
+        "name": true,
+        "description": true,
+        "metaData": false
+      }
+    }
+  ]
+}</code></pre>
+    <p><code>searchOnlyForCurrentAvatar</code> defaults to true. <code>recursive</code> controls descendant searching where supported; result child graphs are not eagerly loaded. Optional <code>filterByMetaData</code> contains exact string key/value pairs. An unchecked Metadata control must not submit old hidden values.</p>
+    <div class="callout callout-note"><div class="callout-icon">ℹ️</div><div class="callout-body">
+      <div class="callout-title">Source correction and deployment status</div>
+      <p>The 29 November source correction binds caller identity, decodes whitelisted text/number/date groups and preserves real errors across the supported boundaries. Its shipping build and native acceptance are still pending; this page does not certify that a running environment already uses that source.
+      <a href="https://github.com/NextGenSoftwareUK/OASIS/blob/work/gpt-oportal-data-search/Docs/WIP/HyperDrive-Providers/OPORTAL_DATA_SEARCH_2026-11-29.md">Current evidence and remaining scope</a>.</p>
+    </div></div>
+    <h3>Response</h3>
+    <p>Inspect <code>isError</code> and <code>message</code> on OASISResult. Successful <code>result.searchResultAvatars</code> and <code>result.searchResultHolons</code> contain matching records. NFTs, quests and other record kinds are not separate response arrays. A real empty list is distinct from a failed or missing provider result; legacy test-data configuration must not turn failures into success.</p>
+    <h2 id="search-avatars">Avatar Directory</h2>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/avatar/search-directory?query={searchTerm}</span></div>
-    <p>Searches avatar <code>username</code>, <code>email</code>, <code>title</code>, and <code>description</code> fields.</p>
-
-    <h2 id="search-holons">Search Holons</h2>
-    <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/data/search-holons/{searchTerm}</span></div>
-    <p>Searches holon <code>name</code>, <code>description</code>, and <code>metaData</code> fields.</p>
-
-    <div class="callout callout-note">
-      <div class="callout-icon">ℹ️</div>
-      <div class="callout-body">
-        <div class="callout-title">Provider search support</div>
-        <p>Search depth depends on the active provider. MongoDB and Neo4j providers support rich text indexing. Holochain provider search is limited to exact-match on indexed fields. HyperDrive will fan the search out to all providers and merge results when configured to do so.</p>
-      </div>
-    </div>
+    <p>The avatar directory is a separate endpoint with its own result and visibility contract. Generic record search does not imply that every avatar profile field is publicly searchable.</p>
+    <h2 id="search-holons">SDK and Other Transports</h2>
+    <p>The WEB4 JavaScript SDK sends this body with <code>client.search.search(parameters)</code>. Existing generated method and DTO shapes do not change.</p>
+    <p>REST retains its two legacy GET search routes. gRPC SearchService.Search and GraphQL search retain their existing basic arguments and use authenticated caller/error handling; their signatures do not expose full complex query groups. MCP web4_search consumes SearchParams JSON through the shared typed contract and binds the authenticated MCP caller. Full transport/hosted acceptance remains separately recorded.</p>
+    <p>Provider search capabilities and admission determine execution. This contract does not advertise unimplemented ranking, suggestions, history or statistics endpoints, or imply that HyperDrive always searches every provider.</p>
 
     <div class="doc-nav">
       <a href="/reference/nft"><div class="nav-direction">← Previous</div><div class="nav-title">NFT &amp; Wallet API</div></a>
