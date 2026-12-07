@@ -73,6 +73,10 @@
     <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/sandbox/providers/{providerType}/online</span></div>
     <p>Marks a provider offline for your session so you can see HyperDrive route reads and writes to the next provider, then brings it back.</p>
 
+    <h2 id="delete-session">Delete Your Demo Session</h2>
+    <div class="endpoint"><span class="method method-delete">DELETE</span><span class="endpoint-path">/api/sandbox/session</span></div>
+    <p>Deletes your demo avatar and the holons it created from every sandbox database now, instead of waiting for expiry. The result lists anything kept on purpose (subscription, usage, audit, access log and replication history rows). A 503 means it was only partly deleted, so call it again.</p>
+
     <h2 id="faults">Faults and Refusals</h2>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/sandbox/faults</span></div>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/sandbox/refusals</span></div>
