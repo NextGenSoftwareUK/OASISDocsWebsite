@@ -170,6 +170,7 @@
         <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><code>jwtToken</code></td><td>string</td><td>Bearer token — include in <code>Authorization</code> header for all authenticated requests</td></tr>
+          <tr><td><code>refreshToken</code></td><td>string</td><td>Send it to <code>refresh-token</code> for a new JWT and refresh token (the old refresh token stops working), or to <code>revoke-token</code> to sign out. Also set as the <code>refreshToken</code> cookie.</td></tr>
           <tr><td><code>id</code></td><td>guid</td><td>Avatar unique identifier</td></tr>
           <tr><td><code>username</code></td><td>string</td><td>Canonical username</td></tr>
           <tr><td><code>email</code></td><td>string</td><td>Verified email address</td></tr>
@@ -190,6 +191,9 @@
     <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/avatar/authenticate-mfa</span></div>
     <p>Off by default (<code>OASIS.Security.Mfa.Enabled</code> in <code>OASIS_DNA.json</code>); only avatars that enrol are asked for a second step, so existing sign-ins are unchanged. For an MFA avatar <code>authenticate</code> returns no tokens but <code>result.metaData.mfaRequired</code> and a single-use <code>mfaChallengeToken</code>. Send <code>{ "challengeToken", "code" }</code> (or <code>"recoveryCode"</code>) to <code>authenticate-mfa</code> to receive the normal signed-in avatar with JWT and refresh token. The same step applies to DID sign-in; gRPC refuses MFA avatars.</p>
     <p>Self-service: <code>GET mfa/status</code>, <code>POST mfa/enrol</code> (secret and otpauth link), <code>POST mfa/confirm</code> (returns recovery codes once), <code>POST mfa/disable</code>, <code>POST mfa/recovery-codes</code>, <code>GET mfa/events</code>. Administrators (Wizard) can <code>POST mfa/reset/{avatarId}</code> for a lost device. Codes use a replay guard, a challenge attempt limit and a per-avatar cool-down; the secret is encrypted and never logged.</p>
+
+    <h2 id="credentials">Credentials in avatar responses</h2>
+    <p>Only the response that issues them (<code>authenticate</code>, <code>authenticate-mfa</code>, <code>authenticate-did</code> and <code>refresh-token</code>) carries the <code>jwtToken</code> and <code>refreshToken</code>. No avatar response, including your own and a Wizard's reads, carries the password hash, reset or verification token, stored refresh credentials, or a wallet private key or recovery phrase; wallets are listed with their public keys and addresses. OASIS stores refresh tokens only as a hash, so a refresh token cannot be read back: keep the one you were given. After an upgrade from a version that stored them in plain text, users sign in again once their current JWT expires.</p>
 
     <h2 id="get-avatar">Get Avatar</h2>
     <div class="endpoint">
