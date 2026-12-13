@@ -113,7 +113,7 @@
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/wallet/avatar/{avatarId}/wallets/chain/{chain}</span></div>
     <p>Wallets on one chain.</p>
 
-    <p>Only the wallet owner or a Wizard can read an avatar's wallets; anyone else gets <code>403</code>. Wallet responses never carry a private key or recovery phrase, or their stored ciphertext. The one exception is the owner's own request with <code>decryptPrivateKeys=true</code>, which returns that owner's decrypted private keys.</p>
+    <p>Only the wallet owner or a Wizard can read an avatar's wallets; anyone else gets <code>403</code>. Wallet responses never carry a private key or recovery phrase, or their stored ciphertext. There are two exceptions, both for the owner only: a read with <code>decryptPrivateKeys=true</code> returns that owner's decrypted private keys, and creating a wallet with <code>showPrivateKey</code> or <code>showSecretRecoveryPhase</code> returns the new wallet's key or phrase once.</p>
 
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/wallet/supported-chains</span></div>
     <p>Chains the wallet API supports.</p>
