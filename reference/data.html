@@ -109,11 +109,11 @@
 
     <h2 id="load-all-holons">Load All Holons</h2>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/data/load-all-holons/{holonType}</span></div>
-    <p>Returns all holons across the default provider. For large datasets, use Search with filters instead.</p>
+    <p>Returns the holons of that type you may see: your own, holons shared with you and, when the request sets <code>includePublic</code>, public holons, each with only the fields you may read. A Wizard sees all of them. For large datasets, use Search with filters instead.</p>
 
     <h2 id="load-holons-for-parent">Load Holons for Parent</h2>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/data/load-holons-for-parent/{parentId}/{holonType}</span></div>
-    <p>Returns all child holons nested under the given parent holon ID.</p>
+    <p>Returns the child holons under the given parent holon ID that you may see, with the same rules as Load All Holons.</p>
 
     <h2 id="delete-holon">Delete Holon</h2>
     <div class="endpoint"><span class="method method-delete">DELETE</span><span class="endpoint-path">/api/data/delete-holon/{id}</span></div>
