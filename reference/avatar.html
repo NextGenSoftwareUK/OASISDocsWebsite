@@ -249,7 +249,7 @@
       <li>the server is positively identified as a dev server (<code>OASIS_ENVIRONMENT</code> = <code>development</code>/<code>dev</code>, or <code>ASPNETCORE_ENVIRONMENT</code> = <code>Development</code>, or Railway's <code>RAILWAY_ENVIRONMENT_NAME</code> = <code>development</code>/<code>dev</code>; a live signal always wins, and with no signal the server counts as live);</li>
       <li>the email's domain ends in <code>.invalid</code> (a reserved domain that can never receive mail), e.g. <code>slp01@yourapp.invalid</code>.</li>
     </ul>
-    <p>Otherwise <code>suppressVerificationEmail</code> is ignored: the real email is sent and no token is returned. Wizard callers are unaffected. The token sits next to the new avatar's fields, at <code>result.result.verificationToken</code>; no other avatar response ever carries it.</p>
+    <p>Otherwise <code>suppressVerificationEmail</code> is ignored: the real email is sent and no token is returned. Wizard callers are unaffected. The token is the new avatar's own <code>verificationToken</code> property, at <code>result.result.verificationToken</code>; the API hides it, with the password hash, refresh tokens and wallet private keys, from every other avatar it returns.</p>
     <div class="code-block">
       <div class="code-block-header"><span class="code-lang">javascript</span><button class="copy-btn">Copy</button></div>
       <pre><span class="kw">const</span> reg = <span class="kw">await</span> (<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/avatar/register'</span>, {
