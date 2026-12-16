@@ -170,6 +170,8 @@ oasis.setToken(jwtToken, { avatarId, username });</pre>
       <a href="/concepts/karma"><div class="nav-direction">← Previous</div><div class="nav-title">Karma System</div></a>
       <a class="next" href="/sdks/web5-api"><div class="nav-direction">Next →</div><div class="nav-title">WEB5 API SDK</div></a>
     </div>
+    <h2 id="virtual-snapshots">Prepare a private snapshot</h2>
+    <p>Use <code>oasis.nativeData.prepareVirtualSnapshotById({ provider, mappingId, rowId, query })</code> to prepare a private holon from an owned mapping. Use the row ID and query returned by the virtual result flow, then save the prepared holon with the Data module.</p>
   </main>
 
   <aside class="rail">

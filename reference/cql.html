@@ -158,6 +158,9 @@ console.log(draft.result.sql);</pre>
       <a href="/reference/search"><div class="nav-direction">← Previous</div><div class="nav-title">Search API</div></a>
       <a class="next" href="/reference/sandbox"><div class="nav-direction">Next →</div><div class="nav-title">CQL Sandbox</div></a>
     </div>
+    <h2 id="virtual-snapshots">Save a virtual row</h2>
+    <p>Send <code>POST /api/native-data/virtual-mappings/snapshot/prepare</code> with the provider, mapping ID, selected row ID and the same bounded query. Use the avatar that owns the mapping. WEB4 returns a prepared private holon so you can review it before saving.</p>
+    <p>Save that returned holon with <code>POST /api/data/save-holon</code> using an operation ID and a create-only expected revision for the row ID. This preserves the identity and provenance shown in the virtual query results.</p>
   </main>
 
   <aside class="rail">
