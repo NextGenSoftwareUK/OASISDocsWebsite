@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in with OASIS Avatar — OASIS Docs</title>
+<meta name="description" content="Add a Sign in with OASIS Avatar button to any site: the button, the single sign-on flow and a guide for React, Vue, Svelte, Angular, Next.js and plain JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Titillium+Web:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261123n">
+</head>
+<body>
+<button class="mobile-menu-btn">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="/"><div class="sidebar-logo-icon">O</div><div class="sidebar-logo-text"><span class="site-name">OASIS DOCS</span><span class="site-sub">Developer Reference</span></div></a>
+    <div class="sidebar-search"><input type="search" placeholder="Search docs…" aria-label="Search"></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Overview</div>
+      <a class="nav-item" href="/">Home</a>
+      <a class="nav-item" href="/concepts/architecture">Architecture</a>
+      <a class="nav-item" href="/concepts/holons">Holons &amp; Data Model</a>
+      <a class="nav-item" href="/concepts/did-auth">DID Authentication</a>
+      <a class="nav-item" href="/concepts/karma">Karma System</a>
+      <div class="nav-section-title">SDK Reference</div>
+      <a class="nav-item" href="/sdks/web4-api">WEB4 API (JS)</a>
+      <a class="nav-item" href="/sdks/web5-api">WEB5 API (JS)</a>
+      <a class="nav-item" href="/sdks/web6-api">WEB6 API (JS)</a>
+      <a class="nav-item" href="/sdks/web7-10">WEB7 to WEB10 (JS)</a>
+      <a class="nav-item active" href="/sdks/dotnet">OASIS .NET SDK</a>
+      <div class="nav-section-title">REST API</div>
+      <a class="nav-item" href="/reference/avatar">Avatar</a>
+      <a class="nav-item" href="/reference/karma">Karma</a>
+      <a class="nav-item" href="/reference/data">Data &amp; Holons</a>
+      <a class="nav-item" href="/reference/nft">NFT &amp; Wallet</a>
+      <a class="nav-item" href="/reference/search">Search</a>
+      <a class="nav-item" href="/reference/cql">CQL Queries</a>
+      <a class="nav-item" href="/reference/sandbox">CQL Sandbox</a>
+      <a class="nav-item" href="/reference/subscription">Subscription &amp; Usage</a>
+      <a class="nav-item" href="/reference/health">Health Checks</a>
+      <a class="nav-item" href="/reference/errors">Errors &amp; Codes</a>
+      <div class="nav-section-title">Provider Guides</div>
+      <a class="nav-item" href="/providers/overview">Provider Overview</a>
+      <a class="nav-item" href="/providers/holochain">Holochain / HoloNET</a>
+      <a class="nav-item" href="/providers/hyperdrive">HyperDrive</a>
+      <a class="nav-item" href="/providers/onode">ONODE Setup</a>
+      <a class="nav-item" href="/providers/ethereum">Ethereum / EVM</a>
+      <a class="nav-item" href="/providers/custom">Building a Provider</a>
+      <div class="nav-section-title">Resources</div>
+      <a class="nav-item" href="https://learn.oasisomniverse.one" target="_blank">Tutorials ↗</a>
+      <a class="nav-item" href="https://oportal.oasisomniverse.one/developer" target="_blank">Dev Portal ↗</a>
+      <a class="nav-item" href="https://github.com/NextGenSoftwareUK/OASIS" target="_blank">GitHub ↗</a>
+      <a class="nav-item" href="/changelog">Changelog</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://oasisomniverse.one" target="_blank">oasisomniverse.one</a>
+      <a href="https://github.com/NextGenSoftwareUK/OASIS/blob/master/Docs/WEB4_One_World_Of_Data.md" target="_blank">WEB4: One World of Data</a>
+      <a href="https://discord.gg/oasis" target="_blank">Discord Community</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page-header">
+      <div class="breadcrumb"><a href="/">OASIS Docs</a><span class="breadcrumb-sep">/</span><span>SDK Reference</span><span class="breadcrumb-sep">/</span><span>Sign in with OASIS Avatar</span></div>
+      <div class="page-meta"><span class="badge badge-reference">Reference</span><span class="badge badge-version">v4.6</span></div>
+      <h1 class="page-title">Sign in with OASIS Avatar</h1>
+      <p class="page-desc">One button, one press: the avatar signs in (or signs up) and every other OASIS site is already signed in. Authorization code + PKCE, an RS256 id_token, no secret in the browser.</p>
+    </div>
+
+    <h2 id="how">How it works</h2>
+    <p>The site sends the browser to the OASIS sign-in hub with a registered client id, an exact redirect URI, a random <code>state</code> and <code>nonce</code> and a PKCE <code>code_challenge</code> (S256). The hub signs the avatar in (or offers sign-up), shows the site's name and the scopes it asks for, and waits for <strong>Allow</strong>. The site then receives a one-time <code>code</code>, exchanges it at <code>/oauth/token</code> with the PKCE verifier, verifies the RS256 <code>id_token</code> against <code>/oauth/jwks</code>, and reads <code>/oauth/userinfo</code>. One OASIS login on the hub serves every OASIS site: that is the single sign-on.</p>
+    <p>Register the client once (client id, exact redirect URIs, allowed scopes) in the OASIS DNA <code>OASIS.Security.Oidc.Clients</code>. A browser app is a public client: it has no secret. Details of the endpoints: <a href="/reference/oidc">OAuth &amp; OIDC Sign-in</a>.</p>
+    <h2 id="button">The button</h2>
+    <div class="api-table-wrap"><table><thead><tr><th>Attribute</th><th>Values</th></tr></thead><tbody>
+      <tr><td><code>client-id</code>, <code>redirect-uri</code></td><td>Required. Your registered client and callback URL.</td></tr>
+      <tr><td><code>variant</code></td><td><code>light</code> (default), <code>dark</code>, <code>outline</code></td></tr>
+      <tr><td><code>size</code></td><td><code>small</code>, <code>medium</code> (default), <code>large</code>, <code>icon</code></td></tr>
+      <tr><td><code>text</code></td><td><code>signin</code> ("Sign in with OASIS Avatar"), <code>signup</code>, <code>continue</code></td></tr>
+      <tr><td><code>text-only</code></td><td>Hides the OASIS mark.</td></tr>
+      <tr><td><code>hub-url</code>, <code>api-url</code></td><td>Override for a dev or private OASIS instance.</td></tr></tbody></table></div>
+    <p>The button has a 44 px touch target, a visible focus ring and a busy state: it disables itself and shows "Opening OASIS sign-in…" while the hub opens. Brand files (<code>oasis-mark.svg</code>, <code>signin-light.svg</code>, <code>signin-dark.svg</code>, <code>signin-outline.svg</code>) ship in <code>sign-in-with-oasis/brand/</code> of every SDK pack; use them unchanged.</p>
+    <h2 id="frameworks">Guide per framework</h2>
+    <p>Every Avatar SSO SDK pack and WebUI devkit contains a <code>sign-in-with-oasis</code> folder with the core (<code>oasis-avatar-sso.js</code>, with types), the brand files and the wrapper for that framework.</p>
+    <h3 id="fw-react">React</h3>
+    <pre><code>import { OasisSignInButton, useOasisCallback } from './sign-in-with-oasis/OasisSignInButton';
+
+&lt;OasisSignInButton clientId="YOUR_CLIENT_ID" redirectUri="https://your.site/callback" variant="dark" />
+
+// on the callback route
+useOasisCallback({ clientId: 'YOUR_CLIENT_ID', redirectUri: 'https://your.site/callback' }, session => setAvatar(session.avatar));</code></pre>
+    <h3 id="fw-vue">Vue</h3>
+    <pre><code>&lt;script setup>import OasisSignInButton from './sign-in-with-oasis/OasisSignInButton.vue'&lt;/script>
+&lt;OasisSignInButton client-id="YOUR_CLIENT_ID" redirect-uri="https://your.site/callback" variant="outline" /></code></pre>
+    <h3 id="fw-svelte">Svelte</h3>
+    <pre><code>&lt;script>import OasisSignInButton from './sign-in-with-oasis/OasisSignInButton.svelte'&lt;/script>
+&lt;OasisSignInButton clientId="YOUR_CLIENT_ID" redirectUri="https://your.site/callback" size="large" /></code></pre>
+    <h3 id="fw-angular">Angular</h3>
+    <pre><code>import { OasisSignInComponent, OasisSsoService } from './sign-in-with-oasis/oasis-signin-button.component';
+
+&lt;oasis-signin clientId="YOUR_CLIENT_ID" redirectUri="https://your.site/callback">&lt;/oasis-signin>
+
+// callback route: await inject(OasisSsoService).completeSignIn({ clientId, redirectUri })</code></pre>
+    <h3 id="fw-nextjs">Next.js</h3>
+    <pre><code>'use client';
+import { OasisSignInButton } from './sign-in-with-oasis/OasisSignInButton';
+
+export default function Login() { return &lt;OasisSignInButton clientId="YOUR_CLIENT_ID" redirectUri="https://your.site/callback" />; }</code></pre>
+    <h3 id="fw-vanillajs">Vanilla JS</h3>
+    <pre><code>&lt;oasis-signin-button client-id="YOUR_CLIENT_ID" redirect-uri="https://your.site/callback">&lt;/oasis-signin-button>
+&lt;script type="module">
+  import { defineSigninButton, OasisAvatarSSO } from './oasis-avatar-sso.js';
+  defineSigninButton();
+  const sso = new OasisAvatarSSO({ clientId: 'YOUR_CLIENT_ID', redirectUri: 'https://your.site/callback' });
+  if (sso.isCallback()) { const session = await sso.handleCallback(); }
+&lt;/script></code></pre>
+    <h2 id="sdk">SDK reference</h2>
+    <div class="api-table-wrap"><table><thead><tr><th>Member</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td><code>new OasisAvatarSSO({ clientId, redirectUri, apiUrl?, hubUrl?, scope?, issuer? })</code></td><td>Creates the client. Defaults to the production API and hub.</td></tr>
+      <tr><td><code>signIn(extra?)</code></td><td>Stores state, nonce and the PKCE verifier for this tab, then goes to the hub.</td></tr>
+      <tr><td><code>isCallback(url?)</code></td><td>True on the redirect back (<code>code</code> or <code>error</code> present).</td></tr>
+      <tr><td><code>handleCallback(url?)</code></td><td>Checks state, exchanges the code, verifies the id_token (RS256 pinned, key id from the key set, audience, expiry, nonce) and returns <code>{ accessToken, refreshToken, expiresIn, avatar }</code>.</td></tr>
+      <tr><td><code>verifyIdToken(jwt, nonce)</code></td><td>The id_token check on its own.</td></tr>
+      <tr><td><code>getSession()</code> / <code>signOut()</code></td><td>The session kept in this tab, and clearing it.</td></tr></tbody></table></div>
+    <h2 id="security">Security notes</h2>
+    <ul><li>Never put a client secret in a browser app; a public client with PKCE needs none.</li><li>Do not trust an avatar sent by your own browser code to your server: send the access token and have your server call <code>/oauth/userinfo</code>.</li><li>The access token is userinfo-only unless your client is registered for the <code>oasis_api</code> scope.</li><li>The hub is never framed and never puts a token in a URL.</li></ul>
+  </main>
+
+  <aside class="rail">
+    <div class="rail-title">On this page</div>
+    <nav class="rail-nav">
+      <a href="#how">How it works</a>
+      <a href="#button">The button</a>
+      <a href="#frameworks">Guide per framework</a>
+      <a href="#sdk">SDK reference</a>
+      <a href="#security">Security notes</a>
+    </nav>
+  </aside>
+</div>
+<script src="../assets/js/site.js?v=20261116c"></script>
+</body>
+</html>
