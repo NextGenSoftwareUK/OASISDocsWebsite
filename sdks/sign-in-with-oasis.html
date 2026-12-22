@@ -121,6 +121,18 @@ export default function Login() { return &lt;OasisSignInButton clientId="YOUR_CL
       <tr><td><code>handleCallback(url?)</code></td><td>Checks state, exchanges the code, verifies the id_token (RS256 pinned, key id from the key set, audience, expiry, nonce) and returns <code>{ accessToken, refreshToken, expiresIn, avatar }</code>.</td></tr>
       <tr><td><code>verifyIdToken(jwt, nonce)</code></td><td>The id_token check on its own.</td></tr>
       <tr><td><code>getSession()</code> / <code>signOut()</code></td><td>The session kept in this tab, and clearing it.</td></tr></tbody></table></div>
+        <h2 id="external">Sign in to OASIS with Google, Apple, Microsoft, Facebook, X or GitHub</h2>
+    <p>The other direction: your OASIS sign-in page offers "Continue with Google" and the rest. The server runs the provider flow, validates the provider's signed ID token, and sends your page back with a one-time ticket that it redeems over <code>fetch</code>. No token is put in a URL.</p>
+    <table><thead><tr><th>Endpoint</th><th>What it does</th></tr></thead><tbody>
+    <tr><td><code>GET /api/avatar/external/providers</code></td><td>The enabled providers, for the button row.</td></tr>
+    <tr><td><code>POST /api/avatar/external/{provider}/start</code></td><td>Body <code>{ returnUrl, link }</code>; returns <code>{ authorizeUrl }</code>. <code>link: true</code> needs the signed-in avatar's bearer token.</td></tr>
+    <tr><td><code>POST /api/avatar/external/redeem</code></td><td>Body <code>{ ticket }</code>; returns <code>{ status, message, errorCode, avatar }</code> where status is <code>signed_in</code>, <code>signed_up</code>, <code>linked</code>, <code>link_required</code> or <code>error</code>.</td></tr>
+    <tr><td><code>DELETE /api/avatar/external/{provider}</code></td><td>Unlinks; refused when it is the only way to sign in.</td></tr></tbody></table>
+<pre><code>import { listExternalProviders, startExternalSignIn, isExternalReturn, completeExternalSignIn } from './oasis-external-signin.js';
+button.onclick = () =&gt; startExternalSignIn('google', { returnUrl: location.origin + '/login' });
+if (isExternalReturn()) { const r = await completeExternalSignIn(); /* r.avatar has the JWT when signed in */ }</code></pre>
+    <p>Rules: an existing avatar with the same email is never merged silently (<code>link_required</code>: its owner signs in and links); a provider account belongs to one avatar only; Facebook's email counts as unverified and X shares none. Each provider is off until it is enabled in the DNA (<code>OASIS.Security.ExternalProviders</code>) and your page's origin is in <code>AllowedReturnOrigins</code>. The npm module is <code>externalAuth</code> in <code>@oasisomniverse/web4-api</code>.</p>
+
     <h2 id="security">Security notes</h2>
     <ul><li>Never put a client secret in a browser app; a public client with PKCE needs none.</li><li>Do not trust an avatar sent by your own browser code to your server: send the access token and have your server call <code>/oauth/userinfo</code>.</li><li>The access token is userinfo-only unless your client is registered for the <code>oasis_api</code> scope.</li><li>The hub is never framed and never puts a token in a URL.</li></ul>
   </main>
