@@ -103,6 +103,23 @@
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/nft/load-nft-by-id/{id}</span></div>
     <p>Fetch a single NFT by its OASIS ID, including full metadata and ownership history.</p>
 
+    <h2 id="collect-geo-nft">Collect a GeoNFT</h2>
+    <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/nft/collect-geo-nft</span></div>
+    <p>Adds a placed GeoNFT to the signed-in avatar's inventory. The caller must say where it is: a request with no position, an impossible position, or a position more than 50 m from the placement is refused with <code>GEONFT_COLLECT_LOCATION_REFUSED</code>. The placement's own limits (global and per-avatar quantity, cooldown) still apply.</p>
+    <div class="api-table-wrap"><table>
+      <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>geoNFTId</code><span class="required-badge">required</span></td><td>guid</td><td>The placement to collect</td></tr>
+        <tr><td><code>latitude</code><span class="required-badge">required</span></td><td>number</td><td>The avatar's latitude in degrees (-90 to 90)</td></tr>
+        <tr><td><code>longitude</code><span class="required-badge">required</span></td><td>number</td><td>The avatar's longitude in degrees (-180 to 180)</td></tr>
+        <tr><td><code>gameSource</code></td><td>string</td><td>The game or app collecting it, e.g. <code>Our World</code></td></tr>
+        <tr><td><code>itemType</code></td><td>number</td><td>Inventory category of the collected item</td></tr>
+        <tr><td><code>quantity</code></td><td>number</td><td>How many to collect (normally 1)</td></tr>
+        <tr><td><code>stack</code></td><td>boolean</td><td>Stack onto an existing inventory entry</td></tr>
+        <tr><td><code>operationId</code></td><td>guid</td><td>Retry key: the same id never collects twice</td></tr>
+      </tbody>
+    </table></div>
+
     <h2 id="wallet">Wallet</h2>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/wallet/current-avatar/summary</span></div>
     <p>The signed-in avatar's wallets across every chain, with the default wallet for each.</p>
@@ -137,6 +154,7 @@
       <a href="#transfer">Transfer NFT</a>
       <a href="#get-nfts">Get NFTs for Avatar</a>
       <a href="#get-nft">Get NFT</a>
+      <a href="#collect-geo-nft">Collect a GeoNFT</a>
       <a href="#wallet">Wallet</a>
     </nav>
   </aside>
