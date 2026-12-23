@@ -121,6 +121,12 @@ oasis.setToken(jwtToken, { avatarId, username });</pre>
       <li><span class="method-name">data.searchHolons(query)</span><span class="method-desc">Full-text search across holons.</span></li>
     </ul>
 
+    <h2 id="ochain-module">OCHAIN Module — <code>oasis.oChain</code></h2>
+    <ul class="method-list">
+      <li><span class="method-name">oChain.verify({ holonId, includeReplicas? })</span><span class="method-desc">Check a holon, everything below it and its versions against their stamps.</span></li>
+      <li><span class="method-name">oChain.getProof({ holonId, version, rootHolonId? })</span><span class="method-desc">Get a proof of one saved version that can be checked without OASIS.</span></li>
+    </ul>
+
     <h2 id="nft-module">NFT &amp; Wallet Module — <code>oasis.nft</code></h2>
     <ul class="method-list">
       <li><span class="method-name">nft.mintNFT(params)</span><span class="method-desc">Mint a new NFT on the configured chain.</span></li>
@@ -181,6 +187,7 @@ oasis.setToken(jwtToken, { avatarId, username });</pre>
       <a href="#avatar-module">Avatar</a>
       <a href="#karma-module">Karma</a>
       <a href="#data-module">Data</a>
+      <a href="#ochain-module">OCHAIN</a>
       <a href="#nft-module">NFT &amp; Wallet</a>
       <a href="#map-module">Map</a>
       <a href="#hyperdrive-module">HyperDrive</a>
