@@ -125,6 +125,10 @@ oasis.setToken(jwtToken, { avatarId, username });</pre>
     <ul class="method-list">
       <li><span class="method-name">oChain.verify({ holonId, includeReplicas? })</span><span class="method-desc">Check a holon, everything below it and its versions against their stamps.</span></li>
       <li><span class="method-name">oChain.getProof({ holonId, version, rootHolonId? })</span><span class="method-desc">Get a proof of one saved version that can be checked without OASIS.</span></li>
+      <li><span class="method-name">oChain.getAnchors({ window })</span><span class="method-desc">List the anchors of one UTC hour (<code>yyyyMMddHH</code>).</span></li>
+      <li><span class="method-name">oChain.getAnchor({ anchorId, checkChains? })</span><span class="method-desc">Get one anchor, and optionally confirm it on its chains.</span></li>
+      <li><span class="method-name">oChain.getAnchorProof({ holonId, version, anchorId?, rootHolonId? })</span><span class="method-desc">Prove one saved version up to a root on a chain.</span></li>
+      <li><span class="method-name">oChain.anchorNow({ holonId })</span><span class="method-desc">Wizard only: anchor a holon and everything below it now. Each chain charges a fee.</span></li>
     </ul>
 
     <h2 id="nft-module">NFT &amp; Wallet Module — <code>oasis.nft</code></h2>
