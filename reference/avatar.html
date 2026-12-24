@@ -205,6 +205,13 @@
     </div>
     <p>Returns all avatars. Admin-only — requires an avatar with <code>AvatarType: Admin</code>.</p>
 
+    <h2 id="find-people">Finding People</h2>
+    <div class="endpoint">
+      <span class="method method-get">GET</span>
+      <span class="endpoint-path">/api/avatar/search-directory?query={2-80 characters}&amp;page={n}</span>
+    </div>
+    <p>Any signed-in avatar may call it. It returns pages of 20 entries with <code>id</code>, <code>username</code>, <code>name</code> and <code>picture</code> (empty unless its owner shares it). The <code>get-all-avatar-names</code> endpoints, which list every avatar, are for Wizards only.</p>
+
     <h2 id="update">Update Avatar</h2>
     <div class="endpoint">
       <span class="method method-post">POST</span>
