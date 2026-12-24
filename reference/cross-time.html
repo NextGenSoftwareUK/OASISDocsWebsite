@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross-Time Co-op — OASIS Docs</title>
+<meta name="description" content="Private portal turns for WEB4 and STAR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Titillium+Web:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261123n">
+</head>
+<body>
+<button class="mobile-menu-btn">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="/"><div class="sidebar-logo-icon">O</div><div class="sidebar-logo-text"><span class="site-name">OASIS DOCS</span><span class="site-sub">Developer Reference</span></div></a>
+    <div class="sidebar-search"><input type="search" placeholder="Search docs…" aria-label="Search"></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Overview</div>
+      <a class="nav-item" href="/">Home</a>
+      <a class="nav-item" href="/concepts/architecture">Architecture</a>
+      <a class="nav-item" href="/concepts/holons">Holons &amp; Data Model</a>
+      <a class="nav-item" href="/concepts/did-auth">DID Authentication</a>
+      <a class="nav-item" href="/concepts/karma">Karma System</a>
+      <div class="nav-section-title">SDK Reference</div>
+      <a class="nav-item" href="/sdks/web4-api">WEB4 API (JS)</a>
+      <a class="nav-item" href="/sdks/web5-api">WEB5 API (JS)</a>
+      <a class="nav-item" href="/sdks/web6-api">WEB6 API (JS)</a>
+      <a class="nav-item" href="/sdks/web7-10">WEB7 to WEB10 (JS)</a>
+      <a class="nav-item" href="/sdks/dotnet">OASIS .NET SDK</a>
+      <div class="nav-section-title">REST API</div>
+      <a class="nav-item" href="/reference/avatar">Avatar</a>
+      <a class="nav-item active" href="/reference/karma">Karma</a>
+      <a class="nav-item" href="/reference/data">Data &amp; Holons</a>
+      <a class="nav-item" href="/reference/nft">NFT &amp; Wallet</a>
+      <a class="nav-item" href="/reference/search">Search</a>
+      <a class="nav-item" href="/reference/cql">CQL Queries</a>
+      <a class="nav-item" href="/reference/sandbox">CQL Sandbox</a>
+      <a class="nav-item" href="/reference/subscription">Subscription &amp; Usage</a>
+      <a class="nav-item" href="/reference/health">Health Checks</a>
+      <a class="nav-item" href="/reference/errors">Errors &amp; Codes</a>
+      <div class="nav-section-title">Provider Guides</div>
+      <a class="nav-item" href="/providers/overview">Provider Overview</a>
+      <a class="nav-item" href="/providers/holochain">Holochain / HoloNET</a>
+      <a class="nav-item" href="/providers/hyperdrive">HyperDrive</a>
+      <a class="nav-item" href="/providers/onode">ONODE Setup</a>
+      <a class="nav-item" href="/providers/ethereum">Ethereum / EVM</a>
+      <a class="nav-item" href="/providers/custom">Building a Provider</a>
+      <div class="nav-section-title">Resources</div>
+      <a class="nav-item" href="https://learn.oasisomniverse.one" target="_blank">Tutorials ↗</a>
+      <a class="nav-item" href="https://oportal.oasisomniverse.one/developer" target="_blank">Dev Portal ↗</a>
+      <a class="nav-item" href="https://github.com/NextGenSoftwareUK/OASIS" target="_blank">GitHub ↗</a>
+      <a class="nav-item" href="/changelog">Changelog</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://oasisomniverse.one" target="_blank">oasisomniverse.one</a>
+      <a href="https://github.com/NextGenSoftwareUK/OASIS/blob/master/Docs/WEB4_One_World_Of_Data.md" target="_blank">WEB4: One World of Data</a>
+      <a href="https://discord.gg/oasis" target="_blank">Discord Community</a>
+    </div>
+  </aside>
+
+  <main class="main">
+<h1 class="page-title">Cross-Time Co-op</h1>
+<p>Development preview. Both hosts must use the same conditional storage provider. Authenticate with a bearer token.</p>
+<h2>Play a turn</h2>
+<p>POST <code>/api/places/cross-time</code> on WEB4 or <code>/api/portals/cross-time</code> on WEB5.</p>
+<pre><code>{
+  "action": "Open",
+  "sessionId": "&lt;random UUID&gt;",
+  "operationId": "&lt;random UUID&gt;",
+  "revision": 0,
+  "visitId": "&lt;active nature visit UUID&gt;"
+}</code></pre>
+<p>Send Join from a second avatar with the same session ID, a new operation ID and revision 1 before the Keeper moves. Leave out visitId on Guide turns. Only participants can Read a session. Read needs the session ID and action only.</p>
+<h2>Fern's Seed</h2>
+<p>After the rescue, action <code>TendSeed</code> waters the caller's own seed once per UTC day. Send a random session ID and operation ID. <code>seedDays</code> counts from 0 to 3 and <code>seedTended</code> is true once it has been watered today.</p>
+<h2>Pets and nests</h2>
+<p>WEB4 and WEB5 share these routes, also in development:</p>
+<ul>
+<li><code>POST /api/eggs/incubate/{eggId}</code> moves a stored egg into a free nest.</li>
+<li><code>POST /api/pets/care</code> looks after a hatched pet. Send <code>petId</code>, <code>action</code>, <code>operationId</code> and <code>revision</code>. A <code>Return</code> from an expedition can bring an egg home, named in <code>progress.foundEgg</code>.</li>
+<li><code>POST /api/pets/arena</code> takes a Harmony Arena turn.</li>
+</ul>
+<p>The SDK methods are <code>oasis.eggs.incubate</code>, <code>oasis.eggs.care</code> and <code>oasis.eggs.arena</code> on WEB4, and the same names under <code>star.portals</code> on WEB5.</p>
+<h2>Continue safely</h2>
+<p>Show only the actions returned in the latest snapshot. Send its revision on the next move. Reuse operation IDs only for exact retries. Refresh on conflicts. Never publish invite codes.</p>
+<p>Live gates expire after 20 minutes. Buried capsules wait until the Keeper returns to the original landmark. FindKey requires an active park visit after the flower blooms.</p>
+<p><a href="../sdks/web4-api.html">WEB4 SDK</a> · <a href="../sdks/web5-api.html">WEB5 SDK</a></p>
+</main>
+</div>
+<script src="../assets/js/site.js?v=20261116c"></script>
+</body></html>

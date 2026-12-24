@@ -130,7 +130,7 @@
 
     <h2 id="leaderboard">Leaderboard</h2>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/stats/leaderboard-stats/{avatarId}</span></div>
-    <p>Leaderboard position and nearby avatars for one avatar. For an avatar's own trend use <code>GET /api/karma/get-karma-history/{avatarId}</code> and <code>GET /api/karma/get-karma-stats/{avatarId}</code>.</p>
+    <p>Leaderboard position and nearby avatars for one avatar. For an avatar's own trend use <code>GET /api/karma/get-karma-history/{avatarId}</code> and <code>GET /api/karma/get-karma-stats/{avatarId}</code>. Stats return <code>totalKarma</code>, <code>totalEarned</code>, <code>totalSpent</code> and <code>unrecordedKarma</code>, the part of the total that no history entry explains.</p>
 
     <div class="callout callout-tip">
       <div class="callout-icon">💡</div>

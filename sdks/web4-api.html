@@ -170,6 +170,8 @@ oasis.setToken(jwtToken, { avatarId, username });</pre>
       <a href="/concepts/karma"><div class="nav-direction">← Previous</div><div class="nav-title">Karma System</div></a>
       <a class="next" href="/sdks/web5-api"><div class="nav-direction">Next →</div><div class="nav-title">WEB5 API SDK</div></a>
     </div>
+    <section><h2><a href="../reference/cross-time.html">Cross-Time Co-op (development)</a></h2>
+    <p><code>POST /api/places/cross-time</code> uses the signed-in avatar. Read a private team session with <code>await oasis.places.crossTime({sessionId, action: "Read"})</code>. Use only returned actions, the current revision and a new operationId for each turn. Preserve it on retries.</p></section>
   </main>
 
   <aside class="rail">
