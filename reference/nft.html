@@ -98,6 +98,9 @@
     <h2 id="get-nfts">Get NFTs for Avatar</h2>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/nft/load-all-nfts-for-avatar/{avatarId}</span></div>
     <p>Returns all NFTs owned by the given avatar, across all chains. Optionally filter with <code>?providerType=EthereumOASIS</code>.</p>
+    <p>Pass <code>limit</code> (1 to 200) and <code>offset</code> to read one page. To show only a number, use the count routes below; geo-NFTs have the same pair.</p>
+    <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/nft/count-nfts-for-avatar/{avatarId}</span></div>
+    <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/nft/count-geo-nfts-for-avatar/{avatarId}</span></div>
 
     <h2 id="get-nft">Get NFT</h2>
     <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/nft/load-nft-by-id/{id}</span></div>
