@@ -129,7 +129,7 @@ oasis.setToken(jwtToken, { avatarId, username });</pre>
       <li><span class="method-name">oChain.getAnchor({ anchorId, checkChains? })</span><span class="method-desc">Get one anchor, and optionally confirm it on its chains.</span></li>
       <li><span class="method-name">oChain.getAnchorProof({ holonId, version, anchorId?, rootHolonId? })</span><span class="method-desc">Prove one saved version up to a root on a chain.</span></li>
       <li><span class="method-name">oChain.anchorNow({ holonId })</span><span class="method-desc">Wizard only: anchor a holon and everything below it now. Each chain charges a fee.</span></li>
-      <li><span class="method-name">oChain.retryAnchor({ anchorId })</span><span class="method-desc">Wizard only: look up an anchor that is not final yet, and send it again only if the chain does not have it.</span></li>
+      <li><span class="method-name">oChain.retryAnchor({ anchorId })</span><span class="method-desc">Wizard only: look up an anchor that is not final yet, and send it again only if the chain does not have it ten minutes after the last send.</span></li>
     </ul>
 
     <h2 id="nft-module">NFT &amp; Wallet Module — <code>oasis.nft</code></h2>
