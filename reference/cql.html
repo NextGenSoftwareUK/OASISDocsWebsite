@@ -116,6 +116,9 @@ const { result } = await oasis.data.query({   // POST /api/data/query-cql
     </div>
     <p>From the STAR CLI, beam in first (<code>avatar beamin</code>), then run <code>cql variants</code>, <code>cql example</code> or <code>cql run query --file query.json</code>. The CLI sends a fresh <code>Idempotency-Key</code> on every run unless you pass <code>--idempotency-key</code>.</p>
 
+    <h2 id="proofs">OCHAIN Proofs</h2>
+    <p>Set <code>includeProofs: true</code> on an ordinary query, or beside <code>query</code> or <code>question</code> in the SQL-like and Ask requests. Each row then carries <code>oChain</code> with a <code>status</code> (<code>Intact</code>, <code>Mismatch</code> or <code>NoStamp</code>) and, when intact, a <code>proof</code> of that version. Only queries that return whole holons can carry proofs, such as <code>SELECT * FROM MongoDBOASIS</code>; others return <code>CQL_PROOFS_UNSUPPORTED</code>. See <a href="/reference/data#ochain">OCHAIN</a>.</p>
+
     <h2 id="sql">SQL-like Queries</h2>
     <p><code>POST /api/data/query-cql/sql</code> takes <code>{ &quot;query&quot;, &quot;parameters&quot;? }</code>. WEB4 compiles the statement into the matching typed CQL request and runs it, with the same permissions, limits and results. Statements are read-only. Bind values with <code>@name</code> parameters instead of pasting them into the text. The request may be up to 16 KB and the statement up to 4,096 characters. The <code>X-OASIS-CQL-Path</code> response header names the typed endpoint that ran; invalid text returns 400 <code>CQL_SQL_INVALID</code> with the parser&#x27;s message.</p>
     <div class="code-block">
@@ -167,6 +170,7 @@ console.log(draft.result.sql);</pre>
       <a href="#query-kinds">Query Kinds</a>
       <a href="#basic-query">A Basic Query</a>
       <a href="#calling">Calling It</a>
+      <a href="#proofs">OCHAIN Proofs</a>
       <a href="#sql">SQL-like Queries</a>
       <a href="#ask">Free-text Queries</a>
       <a href="#providers">Providers</a>
