@@ -83,6 +83,11 @@
       </tbody>
     </table></div>
 
+    <h2 id="mint-allowance">Monthly minting allowance</h2>
+    <p>Minting needs an active paid plan or a Founders holding. Each month: Bronze 50 compressed and 2 normal, Silver 250 compressed and 7 normal, Gold 1,000 compressed and 22 normal; Enterprise by contract and Wizards unlimited. Free plans do not include minting. Unused mints do not carry over. A Founders Genesis holding gives 750 compressed NFTs in total a month, plus 250 for Core Builder and 50 for Early Supporter; with a paid plan as well, the higher figure applies for each type.</p>
+    <div class="endpoint"><span class="method method-get">GET</span><span class="endpoint-path">/api/subscription/mint-allowance</span></div>
+    <p>Returns what the signed-in avatar has left this month, for compressed and normal NFTs.</p>
+
     <h2 id="transfer">Transfer NFT</h2>
     <div class="endpoint"><span class="method method-post">POST</span><span class="endpoint-path">/api/nft/send-nft</span></div>
     <div class="api-table-wrap"><table>
