@@ -81,6 +81,21 @@
       </div>
     </div>
 
+    <h2 id="oapp-runtime">Deploy a published OAPP (development)</h2>
+    <p>Use an authenticated STARClient with the release owner's token. The following example requires the WEB5 SDK and STAR server with <a href="../reference/oapp-runtime.html">runtime registration support</a>.</p>
+    <pre>async function registerRelease(star, id, versionSequence) {
+  const release = { id, versionSequence };
+  const saved = await star.oAPPs.deployOAPPRuntime(release);
+  if (saved.isError) throw new Error(saved.message);
+  const check = await star.oAPPs.getOAPPRuntime(release);
+  if (check.isError || check.result?.status !== 'done' ||
+      check.result.id !== saved.result.id ||
+      check.result.packageSha256 !== saved.result.packageSha256) {
+    throw new Error('STAR did not confirm this release');
+  }
+  return check.result;
+}</pre>
+
     <h2 id="celestial">Celestial Bodies — <code>oasis.celestialBodies</code></h2>
     <ul class="method-list">
       <li><span class="method-name">celestialBodies.getSolarSystem()</span><span class="method-desc">Full Our World solar system data with all planets and moons.</span></li>

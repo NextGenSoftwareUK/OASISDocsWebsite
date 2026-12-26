@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OAPP runtime — OASIS Docs</title>
+<meta name="description" content="Register an exact published OAPP release on STAR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Titillium+Web:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261123n">
+</head>
+<body>
+<button class="mobile-menu-btn">&#9776;</button>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="/"><div class="sidebar-logo-icon">O</div><div class="sidebar-logo-text"><span class="site-name">OASIS DOCS</span><span class="site-sub">Developer Reference</span></div></a>
+    <div class="sidebar-search"><input type="search" placeholder="Search docs…" aria-label="Search"></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Overview</div>
+      <a class="nav-item" href="/">Home</a>
+      <a class="nav-item" href="/concepts/architecture">Architecture</a>
+      <a class="nav-item" href="/concepts/holons">Holons &amp; Data Model</a>
+      <a class="nav-item" href="/concepts/did-auth">DID Authentication</a>
+      <a class="nav-item" href="/concepts/karma">Karma System</a>
+      <div class="nav-section-title">SDK Reference</div>
+      <a class="nav-item" href="/sdks/web4-api">WEB4 API (JS)</a>
+      <a class="nav-item" href="/sdks/web5-api">WEB5 API (JS)</a>
+      <a class="nav-item" href="/sdks/web6-api">WEB6 API (JS)</a>
+      <a class="nav-item" href="/sdks/web7-10">WEB7 to WEB10 (JS)</a>
+      <a class="nav-item" href="/sdks/dotnet">OASIS .NET SDK</a>
+      <div class="nav-section-title">REST API</div>
+      <a class="nav-item" href="/reference/avatar">Avatar</a>
+      <a class="nav-item active" href="/reference/karma">Karma</a>
+      <a class="nav-item" href="/reference/data">Data &amp; Holons</a>
+      <a class="nav-item" href="/reference/nft">NFT &amp; Wallet</a>
+      <a class="nav-item" href="/reference/search">Search</a>
+      <a class="nav-item" href="/reference/cql">CQL Queries</a>
+      <a class="nav-item" href="/reference/sandbox">CQL Sandbox</a>
+      <a class="nav-item" href="/reference/subscription">Subscription &amp; Usage</a>
+      <a class="nav-item" href="/reference/health">Health Checks</a>
+      <a class="nav-item" href="/reference/errors">Errors &amp; Codes</a>
+      <div class="nav-section-title">Provider Guides</div>
+      <a class="nav-item" href="/providers/overview">Provider Overview</a>
+      <a class="nav-item" href="/providers/holochain">Holochain / HoloNET</a>
+      <a class="nav-item" href="/providers/hyperdrive">HyperDrive</a>
+      <a class="nav-item" href="/providers/onode">ONODE Setup</a>
+      <a class="nav-item" href="/providers/ethereum">Ethereum / EVM</a>
+      <a class="nav-item" href="/providers/custom">Building a Provider</a>
+      <div class="nav-section-title">Resources</div>
+      <a class="nav-item" href="https://learn.oasisomniverse.one" target="_blank">Tutorials ↗</a>
+      <a class="nav-item" href="https://oportal.oasisomniverse.one/developer" target="_blank">Dev Portal ↗</a>
+      <a class="nav-item" href="https://github.com/NextGenSoftwareUK/OASIS" target="_blank">GitHub ↗</a>
+      <a class="nav-item" href="/changelog">Changelog</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://oasisomniverse.one" target="_blank">oasisomniverse.one</a>
+      <a href="https://github.com/NextGenSoftwareUK/OASIS/blob/master/Docs/WEB4_One_World_Of_Data.md" target="_blank">WEB4: One World of Data</a>
+      <a href="https://discord.gg/oasis" target="_blank">Discord Community</a>
+    </div>
+  </aside>
+
+  <main class="main">
+<h1 class="page-title">OAPP runtime registration (development)</h1>
+<p>Publish an OAPP package before registering it. Send the owner's WEB4 bearer token to WEB5. Use the record ID and positive numeric version sequence from the published release. Both requests have an empty body.</p>
+<pre>POST /api/oapps/{id}/runtime/{versionSequence}
+GET  /api/oapps/{id}/runtime/{versionSequence}</pre>
+<h2>Confirm the registration</h2>
+<p>POST creates a private runtime target holon. STAR checks the manifest and records the package digest without running uploaded code. GET returns its status. A target starts as <code>queued</code>, moves to <code>running</code> and finishes as <code>done</code> or <code>failed</code>.</p>
+<p>Check that both responses identify the same owner, OAPP, version sequence, target ID and <code>packageSha256</code>. The runtime is <code>star-declarative-v1</code>. Only <code>done</code> confirms registration. See the <a href="../sdks/web5-api.html#oapp-runtime">WEB5 SDK example</a>.</p>
+<h2>Recover after interruption</h2>
+<p>Read the status before retrying. An unchanged release reuses its target. A missing registration returns 404. A release that is unpublished or has a different sequence returns 409. If storage cannot be confirmed, STAR returns 503. If the archive fails validation, inspect the package before retrying.</p>
+</main>
+</div>
+<script src="../assets/js/site.js?v=20261116c"></script>
+</body></html>
